@@ -457,13 +457,10 @@ async function captureImage() {
   }
 }
 
-// ---------------------------------------------------------
-// 상태 저장 / 초기화
-// ---------------------------------------------------------
-
+// save · reset
 var SAVE_STORAGE_KEY = "hunee-pair-frame-state-v1";
 
-// 페이지 최초 로드 시점의 값(초기화 버튼이 되돌아갈 기준)
+// firs load
 var initialState = null;
 
 function getAllTextInputs() {
@@ -482,7 +479,6 @@ function getAllImageWraps() {
   );
 }
 
-// 현재 DOM 상태를 하나의 직렬화 가능한 객체로 수집
 function collectCurrentState() {
   var state = {
     texts: {},
@@ -531,17 +527,16 @@ function collectCurrentState() {
   return state;
 }
 
-// 페이지 로드시 최초 상태(HTML 기본값)를 기록해 둔다.
-// 이미지는 최초 로드시 비어 있으므로 텍스트/토글 값만 기록.
+// first page
 function captureInitialState() {
   initialState = collectCurrentState();
 }
 
-// state 객체를 DOM에 반영
+// react state DOM
 function applyState(state) {
   if (!state) return;
 
-  // 텍스트 입력값 복원
+  // restore input values
   getAllTextInputs().forEach(function (input) {
     var key = input.dataset.bind;
     if (Object.prototype.hasOwnProperty.call(state.texts || {}, key)) {
@@ -550,21 +545,21 @@ function applyState(state) {
     }
   });
 
-  // 설명(3줄 스니펫) 복원
+  // restore snippet input 
   var snippetInput = getSnippetInput();
   if (snippetInput && typeof state.snippet === "string") {
     snippetInput.value = state.snippet;
     snippetInput.dispatchEvent(new Event("input"));
   }
 
-  // 모바일 스택 뷰 토글 복원
+  // restore mobile toggle
   var stackToggle = document.getElementById("stackModeToggle");
   if (stackToggle) {
     stackToggle.checked = !!state.stackMode;
     toggleStackMode(stackToggle.checked);
   }
 
-  // 이미지 복원
+  // restore image
   getAllImageWraps().forEach(function (wrap) {
     var layer = wrap.querySelector(".img-fill");
     if (!layer) return;
@@ -572,7 +567,7 @@ function applyState(state) {
     var saved = state.images ? state.images[layer.id] : null;
 
     if (!saved) {
-      // 저장된 이미지가 없으면 비워둔다(초기 상태로 되돌릴 때 사용)
+      // no restore image empty
       layer.style.backgroundImage = "";
       layer.style.backgroundSize = "";
       layer.style.backgroundPosition = "";

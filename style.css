@@ -1,10 +1,14 @@
 :root {
-  --sidebar-w: 400px;
+  --sidebar-w: 416px;
 
-  --sidebar-bg: #fafafa;
-  --sidebar-line: #ddd;
-  --sidebar-ink: #222;
-  --sidebar-sub: #777;
+  --sidebar-bg: #202020;
+  --sidebar-rail: #181818;
+  --sidebar-field: #141414;
+  --sidebar-line: #333;
+  --sidebar-line-field: #444;
+  --sidebar-ink: #fff;
+  --sidebar-text: #eee;
+  --sidebar-sub: #aaa;
   --sidebar-green: #2ba640;
   --sidebar-red: #d9534f;
 
@@ -22,7 +26,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-size: 10px;
+  font-size: 16px;
 }
 
 html,
@@ -47,10 +51,10 @@ body {
 
 .field-label {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--sidebar-sub);
-  margin-bottom: 4px;
-  font-weight: 500;
+  margin-bottom: 5px;
+  font-weight: 400;
 }
 
 .inline-field {
@@ -62,85 +66,120 @@ body {
   white-space: nowrap;
 }
 
-/* sidebar layout */
+/* ========== 편집 사이드바 ========== */
 
 .sidebar {
   position: sticky;
   top: 0;
+  z-index: 100;
   display: flex;
-  flex-direction: column;
-  flex: 0 0 auto;
+  flex: none;
   width: var(--sidebar-w);
   height: 100vh;
-
-  padding: 0;
-  border-right: 1px solid var(--sidebar-line);
-  background: var(--sidebar-bg);
-}
-
-.sidebar__header {
-  padding: 18px;
-  border-bottom: 1px solid var(--sidebar-line);
-}
-
-.sidebar__header2 {
-  padding: 12px 18px;
-  margin-bottom: 0;
-  border-bottom: 1px solid var(--sidebar-line);
-}
-
-.sidebar__body {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
-
-  display: flex;
-  align-items: stretch;
   overflow: hidden;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-line);
+  font-size: 14px;
+  color: var(--sidebar-text);
 }
 
+.sidebar button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 사이드바 속 사이드바: 세로 탭 */
 .sidebar__tabs {
-  flex: 0 0 auto;
-  width: 80px;
+  flex: none;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid rgb(238, 238, 238);
-  background: var(--sidebar-bg);
+  width: 72px;
+  padding-top: 65px; /* 상단 헤더 높이만큼 비워 탭이 목록과 나란히 시작 */
+  background: var(--sidebar-rail);
+  border-right: 1px solid var(--sidebar-line);
   overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sidebar__tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tabBtn {
+  position: relative;
   border: none;
   background: none;
-  padding: 16px 10px;
-  font-size: 12px;
+  padding: 16px 4px;
+  color: #999;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--sidebar-sub);
-  cursor: pointer;
+  line-height: 1.3;
   text-align: center;
-  writing-mode: horizontal-tb;
-  border-left: 3px solid transparent;
-  transition:
-    background 0.12s,
-    color 0.12s;
+  word-break: keep-all;
 }
 
 .tabBtn:hover {
-  background: var(--sidebar-bg);
-  color: var(--sidebar-ink);
+  color: #fff;
+  background: #222;
 }
 
 .tabBtn.active {
-  background: var(--sidebar-line);
-  color: var(--sidebar-ink);
-  border-left-color: var(--sidebar-ink);
+  color: #fff;
+  background: var(--sidebar-bg);
+}
+
+.tabBtn.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: #fff;
+}
+
+.sidebar__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.sidebar__header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  background: var(--sidebar-bg);
+  border-bottom: 1px solid var(--sidebar-line);
+}
+
+.sidebar__title {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.sidebar__header2 {
+  flex: none;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--sidebar-line);
 }
 
 .sidebar__panels {
   flex: 1 1 auto;
-  min-width: 0;
-  padding: 18px;
+  min-height: 0;
+  padding: 0 20px 20px;
   overflow-y: auto;
+  scrollbar-width: none; /* 스크롤바는 숨기고 스크롤 동작은 유지 */
+}
+
+.sidebar__panels::-webkit-scrollbar {
+  display: none;
 }
 
 .sidebar__panels .tab-panel {
@@ -154,103 +193,121 @@ body {
 .sidebar h2 {
   display: block;
   margin: 24px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--sidebar-line);
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--sidebar-sub);
+  color: #fff;
 }
 
 .sidebar h2:first-of-type {
-  margin-top: 0;
+  margin-top: 20px;
 }
 
 .sidebar__input {
   width: 100%;
   height: 36px;
   padding: 8px 10px;
-  border: 1px solid var(--sidebar-line);
-  border-radius: 6px;
+  margin-bottom: 12px;
+  border: 1px solid var(--sidebar-line-field);
+  border-radius: 4px;
+  background: var(--sidebar-field);
+  color: #fff;
+  font: inherit;
   font-size: 14px;
-  outsidbar-line: none;
-  background: none;
-  margin-bottom: 10px;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
 }
 
 .sidebar__input:focus {
-  border-color: var(--sidebar-ink);
-  outline: none;
+  outline: 2px solid #fff;
+  outline-offset: 0;
 }
 
 .sidebar__textarea {
-  height: 64px;
+  height: auto;
+  min-height: 64px;
   resize: vertical;
-  font-family: inherit;
+  line-height: 1.5;
 }
 
 .sidebar__file {
   width: 100%;
-  padding: 8px 10px;
-  border: 1px dashed var(--sidebar-line);
-  border-radius: 6px;
-  font-size: 12px;
-  background: none;
-  margin-bottom: 10px;
+  padding: 6px;
+  margin-bottom: 12px;
+  border: 1px solid var(--sidebar-line-field);
+  border-radius: 4px;
+  background: var(--sidebar-field);
+  color: var(--sidebar-sub);
+  font-size: 13px;
   cursor: pointer;
 }
 
-/* Save, Capture, Reset */
-.saveBtn,
-.captureBtn,
-.resetBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  padding: 10px 12px;
-  margin-bottom: 8px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
+/* 하단 고정: 현재 상태 저장 / 이미지로 저장 */
+.sidebar__foot {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+  background: var(--sidebar-bg);
+  border-top: 1px solid var(--sidebar-line);
 }
 
 .saveBtn,
 .captureBtn {
-  border: 1px solid var(--sidebar-bg);
-  background: var(--sidebar-ink);
-  color: var(--sidebar-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.resetBtn {
-  border: 1px solid var(--sidebar-red);
-  background: var(--sidebar-red);
-  color: var(--sidebar-bg);
-  margin: 0;
+.saveBtn {
+  background: #333;
+  color: #fff;
 }
 
-.saveBtn:hover,
-.captureBtn:hover,
-.resetBtn:hover {
-  opacity: 0.8;
+.saveBtn:hover {
+  background: #444;
+}
+
+.captureBtn {
+  background: #fff;
+  color: #000;
+}
+
+.captureBtn:hover {
+  background: #e6e6e6;
 }
 
 .captureBtn.is-busy {
   opacity: 0.6;
-  cursor: default;
+  cursor: progress;
   pointer-events: none;
 }
 
-/* save */
-
 .saveBtn.is-saved {
   background: var(--sidebar-green);
-  border-color: var(--sidebar-green);
-  color: var(--sidebar-bg);
+  color: #fff;
 }
+
+/* 헤더의 초기화 버튼 */
+.resetBtn {
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 4px;
+  background: #333;
+  color: #fff;
+  font-size: 13px;
+}
+
+.resetBtn:hover {
+  background: var(--sidebar-red);
+}
+
 /* Stack mode toggle */
 .stack-toggle-row {
   display: flex;
@@ -260,8 +317,8 @@ body {
 
 .stack-toggle-label {
   font-size: 13px;
-  font-weight: 600;
-  color: var(--sidebar-ink);
+  font-weight: 700;
+  color: var(--sidebar-text);
 }
 
 .switch {
@@ -282,7 +339,7 @@ body {
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background-color: var(--sidebar-sub);
+  background-color: #444;
   border-radius: 22px;
   transition: background-color 0.15s ease;
 }
@@ -294,27 +351,27 @@ body {
   width: 16px;
   left: 3px;
   bottom: 3px;
-  background-color: var(--sidebar-bg);
+  background-color: #fff;
   border-radius: 50%;
   transition: transform 0.15s ease;
 }
 
 .switch input:checked + .switch-slider {
-  background-color: var(--sidebar-ink);
+  background-color: var(--sidebar-green);
 }
 
 .switch input:checked + .switch-slider::before {
   transform: translateX(18px);
 }
 
-/* reset */
+/* reset modal */
 
 .modal-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 3;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 300;
   align-items: center;
   justify-content: center;
 }
@@ -325,22 +382,24 @@ body {
 
 .modal-box {
   background: var(--sidebar-bg);
-  border-radius: 14px;
-  padding: 26px 24px;
+  border: 1px solid var(--sidebar-line);
+  border-radius: 8px;
+  padding: 24px;
   width: 320px;
   max-width: calc(100vw - 40px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  color: var(--sidebar-text);
 }
 
 .modal-title {
   font-size: 15px;
   font-weight: 700;
   margin: 0 0 8px;
-  color: var(--ink);
+  color: #fff;
 }
 
 .modal-desc {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--sidebar-sub);
   margin: 0 0 20px;
   line-height: 1.6;
@@ -353,23 +412,24 @@ body {
 }
 
 .modalBtn {
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
+  height: 32px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
-  border: 1px solid var(--sidebar-line);
-  background: var(--sidebar-bg);
+  background: #333;
+  color: #fff;
 }
 
 .modalBtn.cancel:hover {
-  background: var(--sidebar-bg);
+  background: #444;
 }
 
 .modalBtn.confirm {
-  border-color: var(--sidebar-red);
   background: var(--sidebar-red);
-  color: white;
+  color: #fff;
 }
 
 .modalBtn.confirm:hover {
@@ -386,6 +446,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: rgb(20, 20, 20);
 }
 
 .main {
@@ -399,8 +460,7 @@ body {
   overflow: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  border: 2px solid var(--line);
-  border-radius: 16px;
+  background: #fff;
   transform-origin: center center;
   transform: scale(var(--main-scale, 1));
 }
@@ -582,9 +642,10 @@ body.stack-mode .comment {
 /* Header */
 .header {
   display: grid;
-  grid-template-columns:
-    minmax(0, auto) minmax(0, 1fr)
-    minmax(0, auto);
+  grid-template-columns: minmax(0, auto) minmax(
+      0,
+      1fr
+    ) minmax(0, auto);
   align-items: center;
   padding: 10px 16px 0 16px;
   gap: 24px;
@@ -613,7 +674,7 @@ body.stack-mode .comment {
   align-items: center;
   gap: 4px;
   font-weight: 700;
-  font-size: 2rem;
+  font-size: 1.25rem;
 }
 
 .logo .yt-icon {
@@ -636,7 +697,7 @@ body.stack-mode .comment {
 }
 
 .logo sup {
-  font-size: 1rem;
+  font-size: 0.625rem;
   border: 1px solid black;
   border-radius: 2px;
   padding: 0 3px;
@@ -668,8 +729,8 @@ body.stack-mode .comment {
 }
 
 .search-box .placeholder {
-  font-size: 1.6rem;
-  line-height: 2.2rem;
+  font-size: 1rem;
+  line-height: 1.375rem;
   color: #909090;
 }
 
@@ -707,7 +768,7 @@ body.stack-mode .comment {
 }
 
 .create-btn {
-  font-size: 1.4rem;
+  font-size: 0.875rem;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -730,7 +791,7 @@ body.stack-mode .comment {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   flex-shrink: 0;
   position: relative;
@@ -783,16 +844,16 @@ body.stack-mode .comment {
 }
 
 .video-title {
-  font-size: 2rem;
+  font-size: 1.25rem;
   font-weight: 700;
   margin-top: 12px;
-  line-height: 2.8rem;
+  line-height: 1.75rem;
 }
 
 .video-title .label {
   color: #909090;
   font-weight: 400;
-  font-size: 1.4rem;
+  font-size: 0.875rem;
 }
 
 .video-meta-row {
@@ -814,7 +875,7 @@ body.stack-mode .comment {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  margin-right: 0.5rem;
+  margin-right: 0.3125rem;
   background: black;
   display: flex;
   align-items: center;
@@ -831,15 +892,15 @@ body.stack-mode .comment {
 }
 
 .channel-name {
-  font-size: 1.6rem;
-  line-height: 2.2rem;
+  font-size: 1rem;
+  line-height: 1.375rem;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .channel-subs {
-  font-size: 1.2rem;
-  line-height: 1.8rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   font-weight: 400;
   color: var(--sub);
   white-space: nowrap;
@@ -851,10 +912,10 @@ body.stack-mode .comment {
   background: #0f0f0f;
   color: var(--bg);
   height: 40px;
-  border-radius: 2rem;
+  border-radius: 1.25rem;
   padding: 12px 15px;
   font-weight: 500;
-  font-size: 1.4rem;
+  font-size: 0.875rem;
   font-weight: 500;
   flex-shrink: 0;
   white-space: nowrap;
@@ -873,9 +934,9 @@ body.stack-mode .comment {
   align-items: center;
   gap: 10px;
   background: var(--chip);
-  border-radius: 2rem;
+  border-radius: 1.25rem;
   padding: 12px 15px;
-  font-size: 1.4rem;
+  font-size: 0.875rem;
   font-weight: 500;
   flex-shrink: 0;
   white-space: nowrap;
@@ -887,7 +948,7 @@ body.stack-mode .comment {
 }
 
 .pill.split > div {
-  font-size: 1.4rem;
+  font-size: 0.875rem;
   display: inline-flex;
   align-items: center;
 }
@@ -901,30 +962,30 @@ body.stack-mode .comment {
 
 .meta-line {
   display: inline-flex;
-  gap: 1rem;
+  gap: 0.625rem;
 }
 
 .meta-line .views {
-  font-size: 1.4rem;
-  line-height: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 400;
 }
 
 .meta-line .upload-date {
-  font-size: 1.4rem;
-  line-height: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 400;
 }
 
 .meta-line .hashtag {
   color: var(--sub);
   display: inline-flex;
-  gap: 0.5rem;
+  gap: 0.3125rem;
 }
 
 .hashtags {
-  font-size: 1.4rem;
-  line-height: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 400;
 }
 
@@ -933,8 +994,8 @@ body.stack-mode .comment {
 }
 
 .snippet-wrap .line {
-  font-size: 1.4rem;
-  line-height: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 400;
   white-space: normal;
 }
@@ -945,8 +1006,8 @@ body.stack-mode .comment {
 }
 
 .snippet-wrap .last-line-text {
-  font-size: 1.4rem;
-  line-height: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 400;
   position: relative;
   overflow: hidden;
@@ -971,8 +1032,8 @@ body.stack-mode .comment {
 }
 
 .more-inline {
-  font-size: 1.4rem;
-  line-height: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 500;
   flex: 0 0 auto;
 
@@ -994,7 +1055,7 @@ body.stack-mode .comment {
 }
 
 .coments-count {
-  font-size: 2rem;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -1002,9 +1063,9 @@ body.stack-mode .comment {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 1.4rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  line-height: 2.2rem;
+  line-height: 1.375rem;
   color: var(--text);
 }
 
@@ -1024,7 +1085,7 @@ body.stack-mode .comment {
   border-bottom: 1px solid var(--line);
   padding-bottom: 8px;
   color: #909090;
-  font-size: 1.4rem;
+  font-size: 0.875rem;
 }
 
 .comment {
@@ -1039,7 +1100,7 @@ body.stack-mode .comment {
   border-radius: 50%;
   background: black;
   color: white;
-  font-size: 1.4rem;
+  font-size: 0.875rem;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -1057,26 +1118,26 @@ body.stack-mode .comment {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 1.3rem;
+  font-size: 0.8125rem;
 }
 
 .comment-author {
-  font-size: 1.2rem;
-  line-height: 1.8rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   font-weight: 500;
 }
 
 .comment-time {
-  font-size: 1.2rem;
-  line-height: 1.8rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   color: var(--sub);
 }
 
 .comment-text {
   margin-top: 4px;
-  font-size: 1.4rem;
+  font-size: 0.875rem;
   font-weight: 400;
-  line-height: 2rem;
+  line-height: 1.25rem;
   white-space: normal;
   word-wrap: break-word;
   word-break: break-all;
@@ -1095,14 +1156,14 @@ body.stack-mode .comment {
 }
 
 .thumbs-up-count {
-  font-size: 1.2rem;
-  line-height: 1.8rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   font-weight: 400;
 }
 
 .replyBtn {
-  font-size: 1.2rem;
-  line-height: 3.2rem;
+  font-size: 0.75rem;
+  line-height: 2rem;
   font-weight: 500;
 }
 
@@ -1188,15 +1249,15 @@ body.stack-mode .comment {
 
 .playlist-title {
   font-weight: 600;
-  font-size: 2rem;
+  font-size: 1.25rem;
   margin-bottom: 4px;
 }
 
 .playlist-sub {
   width: 100%;
   margin-top: 4px;
-  font-size: 1.2rem;
-  line-height: 1.8rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   font-weight: 400;
   margin-top: 2px;
   color: var(--sub);
@@ -1258,7 +1319,7 @@ body.stack-mode .comment {
   height: 56px;
   margin: 0 -4px 0 4px;
   color: var(--sub);
-  font-size: 1.3rem;
+  font-size: 0.8125rem;
   text-align: center;
   flex-shrink: 0;
   display: flex;
@@ -1292,8 +1353,8 @@ body.stack-mode .comment {
 
 .playlist-item-title {
   color: var(--text);
-  font-size: 1.4rem;
-  line-height: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 500;
   overflow: hidden;
   display: -webkit-box;
@@ -1303,8 +1364,8 @@ body.stack-mode .comment {
 
 .playlist-item-channel {
   color: var(--sub);
-  font-size: 1.4rem;
-  line-height: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 500;
   overflow: hidden;
   margin-top: 4px;
@@ -1339,7 +1400,7 @@ body.stack-mode .comment {
   background: var(--chip);
   border-radius: 8px;
   padding: 7px 12px;
-  font-size: 1.3rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
@@ -1386,8 +1447,8 @@ body.stack-mode .comment {
 }
 
 .rec-title {
-  font-size: 1.4rem;
-  line-height: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 500;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1396,16 +1457,16 @@ body.stack-mode .comment {
 }
 
 .rec-channel {
-  font-size: 1.2rem;
-  line-height: 1.8rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   font-weight: 400;
   color: var(--sub);
   margin-top: 4px;
 }
 
 .rec-meta {
-  font-size: 1.2rem;
-  line-height: 1.8rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   font-weight: 400;
   color: var(--sub);
   display: flex;
@@ -1430,8 +1491,8 @@ body.stack-mode .comment {
 }
 
 .rec-badge {
-  font-size: 1.2rem;
-  line-height: 1.8rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   font-weight: 500;
   color: var(--sub);
   background: var(--chip);
@@ -1442,7 +1503,7 @@ body.stack-mode .comment {
 }
 
 .label-tag {
-  font-size: 1rem;
+  font-size: 0.625rem;
   color: var(--bg);
   background: #999;
   border-radius: 3px;
