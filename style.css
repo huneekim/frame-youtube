@@ -521,7 +521,7 @@ body.stack-mode.main-w-656 .header-right .icon-btn {
 /* ON: .main 내부(.layout)가 세로 스택되는 미디어쿼리 상태. 사이드바는 항상 왼쪽 고정 */
 body.stack-mode .main-viewport {
   align-items: stretch;
-  padding: 24px 16px;
+  padding: 24px 25px;
   overflow-y: auto;
 }
 
