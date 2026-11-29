@@ -545,7 +545,7 @@ function applyState(state) {
     }
   });
 
-  // restore snippet input 
+  // restore snippet input
   var snippetInput = getSnippetInput();
   if (snippetInput && typeof state.snippet === "string") {
     snippetInput.value = state.snippet;
