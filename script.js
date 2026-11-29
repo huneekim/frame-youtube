@@ -681,3 +681,59 @@ function confirmReset() {
 
   cancelReset();
 }
+
+// ===== 사이드바 닫기 / 열기 =====
+document.addEventListener("DOMContentLoaded", function () {
+  var sidebar = document.querySelector(".sidebar");
+  var closeBtn = document.getElementById("closeBtn");
+  var openBtn = document.getElementById("openBtn");
+  if (!sidebar || !closeBtn || !openBtn) return;
+
+  function setSidebar(open) {
+    sidebar.hidden = !open;
+    openBtn.hidden = open;
+    // 사이드바 폭이 바뀌므로 화면 비율 다시 계산
+    runLayoutChecks();
+  }
+  closeBtn.addEventListener("click", function () {
+    setSidebar(false);
+  });
+  openBtn.addEventListener("click", function () {
+    setSidebar(true);
+  });
+});
+
+// ===== 화이트 / 다크 모드 전환 =====
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("themeBtn");
+  var KEY = "youtube-frame-theme";
+  if (!btn) return;
+
+  function apply(light) {
+    document.body.classList.toggle("light", light);
+    var next = light
+      ? "다크 모드로 전환"
+      : "화이트 모드로 전환";
+    btn.setAttribute("aria-label", next);
+    btn.title = next;
+    btn.setAttribute("aria-pressed", String(light));
+  }
+
+  var saved = null;
+  try {
+    saved = localStorage.getItem(KEY);
+  } catch (e) {
+    /* 저장소 사용 불가 */
+  }
+  apply(saved === "light");
+
+  btn.addEventListener("click", function () {
+    var light = !document.body.classList.contains("light");
+    apply(light);
+    try {
+      localStorage.setItem(KEY, light ? "light" : "dark");
+    } catch (e) {
+      /* 저장소 사용 불가 */
+    }
+  });
+});

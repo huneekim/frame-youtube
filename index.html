@@ -29,6 +29,18 @@
 			<button class="tabBtn" data-tab="recommend" onclick="switchTab('recommend')">
 				추천 영상
 			</button>
+			<button class="themeBtn" id="themeBtn" type="button" aria-pressed="false" aria-label="화이트 모드로 전환"
+				title="화이트 모드로 전환">
+				<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor" />
+				</svg>
+				<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="12" r="4.2" fill="currentColor" />
+					<path
+						d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
+						stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+				</svg>
+			</button>
 		</nav>
 
 		<div class="sidebar__main">
@@ -36,6 +48,9 @@
 				<h1 class="sidebar__title">편집</h1>
 				<button class="resetBtn" id="resetBtn" onclick="requestReset()">
 					초기화
+				</button>
+				<button class="resetBtn" id="closeBtn" type="button" aria-label="사이드바 닫기">
+					닫기
 				</button>
 			</header>
 			<div class="sidebar__header2">
@@ -275,6 +290,7 @@
 		</div>
 	</aside>
 
+	<button class="editor-open" id="openBtn" type="button" hidden>편집</button>
 	<div class="main-viewport">
 		<div class="main">
 			<!-- Header -->
